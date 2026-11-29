@@ -48,16 +48,16 @@ Recorded run of `python route.py` (30 Nov 2026):
 ```text
 per million tokens: haiku $0.10 in, $0.50 out; opus $4.00 in, $20.00 out
 simple sum: haiku right $0.000005, opus right $0.000192
-simple sort: haiku right $0.000007, opus right $0.000280
+simple sort: haiku right $0.000007, opus right $0.001860
 simple capital: haiku right $0.000007, opus right $0.000276
-hard days: haiku right $0.000085, opus right $0.002748
-hard count: haiku right $0.000087, opus right $0.001448
-all on opus: 5 of 5 right, $0.004944
-all on haiku: 5 of 5 right, $0.000190
-routed: 5 of 5 right, $0.004215
-  routed: 3 of 5 requests, 127 of 420 tokens at the lower rate
-cost: $0.005134
+hard days: haiku right $0.000081, opus right $0.002028
+hard count: haiku right $0.000097, opus right $0.001328
+all on opus: 5 of 5 right, $0.005684
+all on haiku: 5 of 5 right, $0.000197
+routed: 5 of 5 right, $0.003375
+  routed: 3 of 5 requests, 127 of 378 tokens at the lower rate
+cost: $0.005881
 ```
 
-One run cost $0.005134 at the prices in the code.
+One run cost $0.005881 at the prices in the code.
 <!-- /skillii-kit:run route -->
