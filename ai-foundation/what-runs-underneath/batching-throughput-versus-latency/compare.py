@@ -36,11 +36,12 @@ def continuous(size):  # at every step, finished requests leave and waiting ones
 
 total = sum(lengths.values())
 show(f"{len(lengths)} requests, {total} tokens to write, {slots} slots")
-runs = [("one at a time", static(1)),
-        (f"static batch of {slots}", static(slots)),
-        (f"continuous batch of {slots}", continuous(slots))]
-for label, (steps, done) in runs:
-    show(f"{label}: {steps} steps, {total / steps:.1f} tokens a step")
+runs = [("one at a time", 1, static(1)),
+        (f"static batch of {slots}", slots, static(slots)),
+        (f"continuous batch of {slots}", slots, continuous(slots))]
+for label, size, (steps, done) in runs:
+    busy = total / (steps * size)  # tokens written out of all the places: steps x slots
+    show(f"{label}: {steps} steps, {total / steps:.1f} tokens a step, slots busy {busy:.0%}")
 
 for label, (steps, done) in [("static", static(slots)), ("continuous", continuous(slots))]:
     finish = " ".join(f"{n}{done[n]}" for n in lengths)

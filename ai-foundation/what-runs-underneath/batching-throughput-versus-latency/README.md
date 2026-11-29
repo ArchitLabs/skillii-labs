@@ -15,7 +15,7 @@ that holds 4 at a time, and count the steps.
 | Script | What it shows | Cost to run |
 |---|---|---|
 | `steps.py` | Continuous batching step by step: after each step where a request is done, which ones leave and which waiting ones join | free |
-| `compare.py` | The steps and the tokens a step one at a time, in a static batch of 4 and in a continuous batch of 4, then the step at which each request is done in the two batches | free |
+| `compare.py` | The steps, the tokens a step and the share of slots kept busy (tokens over steps x slots) one at a time, in a static batch of 4 and in a continuous batch of 4, then the step at which each request is done in the two batches | free |
 
 The scripts use only Python itself: nothing to install, no network, no key. They create nothing and leave nothing to
 tidy up. They are a counting model, not a timing: every step makes one token for every request in the batch, and the
@@ -58,9 +58,9 @@ Recorded run of `python compare.py` (29 Nov 2026):
 
 ```text
 8 requests, 36 tokens to write, 4 slots
-one at a time: 36 steps, 1.0 tokens a step
-static batch of 4: 15 steps, 2.4 tokens a step
-continuous batch of 4: 12 steps, 3.0 tokens a step
+one at a time: 36 steps, 1.0 tokens a step, slots busy 100%
+static batch of 4: 15 steps, 2.4 tokens a step, slots busy 60%
+continuous batch of 4: 12 steps, 3.0 tokens a step, slots busy 75%
 static, done at step: A8 B8 C8 D8 E15 F15 G15 H15 (average 11.5)
 continuous, done at step: A3 B8 C2 D5 E6 F10 G6 H12 (average 6.5)
 ```
