@@ -101,14 +101,11 @@ tokens_in = sum(u.input_tokens for u in USAGE)
 tokens_out = sum(u.output_tokens for u in USAGE)
 spent = cost(HAIKU, tokens_in, tokens_out)
 report("foundation model", answers, seconds, spent)
-print(f"model tokens: {tokens_in} in, {tokens_out} out, at ${HAIKU['input']:.2f} and"
+print(f"cost: ${spent:.6f} for {tokens_in} in, {tokens_out} out tokens at ${HAIKU['input']:.2f} and"
       f" ${HAIKU['output']:.2f} per million")
-print(f"cost: ${spent:.6f}")
 
-# Why classic ML scored as it did: its word weights on each message the rule missed
-print("classic ML word weights, on the rule's misses:")
-for text, truth in TEST:
-    if rule(text) != truth:
-        ws = [w for w in words(text) if WEIGHT.get(w)]
-        pairs = ", ".join(f"{w} {WEIGHT[w]:+d}" for w in ws)
-        print(f"  {' '.join(text.split()[:3]).rstrip(',')}: {pairs}, sum {sum(WEIGHT[w] for w in ws)}")
+# Classic ML's word weights on two messages the rule missed: one it gets right, one it misses
+for text, _ in TEST[7:9]:
+    ws = [w for w in words(text) if WEIGHT.get(w)]
+    pairs = ", ".join(f"{w} {WEIGHT[w]:+d}" for w in ws)
+    print(f"{' '.join(text.split()[:3]).rstrip(',')}: {pairs}, sum {sum(WEIGHT[w] for w in ws)}")
