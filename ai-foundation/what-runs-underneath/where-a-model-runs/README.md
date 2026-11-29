@@ -7,8 +7,8 @@ question to one provider in two request formats, and shows that both reach the s
 
 - **`route.py`** asks Claude Opus 5.5 "What is 12 x 12?" twice. The first request uses the Claude API's own format
   (`/v1/messages`) through the Anthropic Python SDK. The second uses the OpenAI-style format (`/v1/chat/completions`),
-  sent with plain Python's `urllib` so the path and the body are on screen. That is the format a self-hosted vLLM
-  server also serves, and Anthropic offers it as a compatibility layer that it describes as meant for testing and
+  sent with plain Python's `urllib` so the path and the body are on screen. That is the path and body shape a
+  self-hosted vLLM server also accepts, and Anthropic offers it as a compatibility layer that it describes as meant for testing and
   comparing models. The script prints both answers, the tokens each response reports, and what the two requests cost
   together.
 

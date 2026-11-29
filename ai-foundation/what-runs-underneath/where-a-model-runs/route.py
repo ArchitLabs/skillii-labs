@@ -18,7 +18,7 @@ native = client.messages.create(
 )
 native_answer = "".join(block.text for block in native.content if block.type == "text").strip()
 
-# 2. The OpenAI-style format: the path and body that a vLLM server also accepts
+# 2. The OpenAI-style format: the path and body shape that a vLLM server also accepts
 URL = "https://api.anthropic.com/v1/chat/completions"
 body = {"model": MODEL, "max_tokens": 1000, "messages": [{"role": "user", "content": QUESTION}]}
 request = urllib.request.Request(
