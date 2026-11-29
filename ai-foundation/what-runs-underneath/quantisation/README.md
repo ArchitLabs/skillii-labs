@@ -61,3 +61,18 @@ Recorded run of `python groups.py` (29 Nov 2026):
 
 This lab makes no paid request.
 <!-- /skillii-kit:run groups -->
+
+<!-- skillii-kit:run shrink-hook -->
+Recorded run of `python shrink.py` (29 Nov 2026):
+
+```text
+4,096 weights, average size 0.0161
+weight 1: -0.0157 -> 16-bit -0.0157, 8-bit -0.0159, 4-bit -0.0180
+16-bit: 8,192 bytes of weights, average error 0.02%
+8-bit: 4,096 bytes of weights, average error 0.84%
+4-bit: 2,048 bytes of weights, average error 14.00%
+8.2B weights: 16.4 GB at 16-bit, 8.2 GB at 8-bit, 4.1 GB at 4-bit
+```
+
+This lab makes no paid request.
+<!-- /skillii-kit:run shrink-hook -->
