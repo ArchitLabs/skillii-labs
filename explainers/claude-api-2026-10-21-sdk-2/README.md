@@ -47,7 +47,7 @@ Recorded run of `sh with_sdk.sh 1 app_v1.py` (1 Dec 2026):
 ```text
 anthropic SDK 1.17.0
 1 message: ok, role=user
-2 request: reply 11
+2 request: reply 13
 3 headers: anthropic-version 2023-06-01, key sent in x-api-key
 total cost: $0.000180
 ```
