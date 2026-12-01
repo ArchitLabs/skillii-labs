@@ -17,7 +17,10 @@ The lab from the SKILLii explainer *Migrate to Claude Opus 5.5: What Breaks and 
 
 Replies from Claude Opus 5.5 can start with thinking blocks, so the script picks text and tool calls by their `type`,
 never by position. Requests that return an error are not charged; the others are priced from each reply's own token
-counts and the prices in `prices.py`, and the script prints the total.
+counts and the prices in `prices.py`, and the script prints the total. The script prints its report in four short
+blocks (the table, Claude Opus 5.5's messages cut to their first sentence, the fixes, the eval), each when its calls
+are done. It hides the SDK's warning
+that `budget_tokens` is deprecated on Claude Opus 4.6; the table shows what that request returns.
 
 Prices in `prices.py` are as of 1 December 2026:
 [check the pricing page](https://platform.claude.com/docs/en/about-claude/pricing) before relying on them. The changes
@@ -50,33 +53,24 @@ Recorded run of `python migrate.py` (1 Dec 2026):
 ```text
 request                 claude-opus-4-6  claude-opus-5    claude-opus-5-5
 thinking disabled       ok               ok               400
-/private/var/folders/ng/h9fr6qmj6pd_93f7qwx211cm0000gn/T/skillii-lab-n_5aeoqo/migrate-to-claude-opus-5-5/migrate.py:36: UserWarning: Using Claude with claude-opus-4-6 and 'thinking.type=enabled' is deprecated. Use 'thinking.type=adaptive' instead which results in better model performance in our testing: https://platform.claude.com/docs/en/build-with-claude/adaptive-thinking
-  reply = client.messages.create(**{"model": model, "max_tokens": 200, "messages": ASK, **change})
 thinking budget_tokens  ok               400              400
 tool_choice tool        ok               ok               400
 prefill                 400              400              400
 temperature             400              400              400
-claude-opus-5-5, thinking disabled:
-    "thinking.type.disabled" is not supported for this model. Use "thinking.type.adaptive" and
-    "output_config.effort" to control thinking behavior.
-claude-opus-5-5, thinking budget_tokens:
-    "thinking.type.enabled" is not supported for this model. Use "thinking.type.adaptive" and
-    "output_config.effort" to control thinking behavior.
-claude-opus-5-5, tool_choice tool:
-    tool_choice: type "tool" and "any" are not supported for this model.
-claude-opus-5-5, prefill:
-    This model does not support assistant message prefill. The conversation must end with a user
-    message.
-claude-opus-5-5, temperature:
-    temperature: Extra inputs are not permitted
+what claude-opus-5-5 says:
+thinking disabled       "thinking.type.disabled" is not supported for this model.
+thinking budget_tokens  "thinking.type.enabled" is not supported for this model.
+tool_choice tool        tool_choice: type "tool" and "any" are not supported for this model.
+prefill                 This model does not support assistant message prefill.
+temperature             temperature: Extra inputs are not permitted
 fix thinking: effort low, answer Paris, output 5 tokens
 fix tool_choice: stop_reason tool_use, tool call get_weather {"city": "Paris"}
 fix prefill: output_config.format, country=France, capital=Paris
-eval effort low: 5/5 correct, 325 output tokens
-eval effort medium: 5/5 correct, 346 output tokens
-eval effort high: 5/5 correct, 378 output tokens
-total cost: $0.035788
+eval effort low: 5/5 correct, 302 output tokens
+eval effort medium: 5/5 correct, 372 output tokens
+eval effort high: 5/5 correct, 367 output tokens
+total cost: $0.035628
 ```
 
-One run cost $0.035788 at the prices in the code.
+One run cost $0.035628 at the prices in the code.
 <!-- /skillii-kit:run migrate -->
