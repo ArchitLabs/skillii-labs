@@ -12,21 +12,34 @@ META = {
 SHOW = ["protocolVersion", "supportedVersions", "ttlMs", "cacheScope", "capabilities", "clientInfo", "serverInfo",
         "structuredContent"]
 PAUSE = 1.5
+WIDTH = 124   # the recorded terminal is about 128 columns: one message, one row
+
+
+def show(k, v):
+    """capabilities by their keys, clientInfo and serverInfo by name, anything else as JSON."""
+    if k == "capabilities":
+        return f"{k}={','.join(v)}"
+    if k in ("clientInfo", "serverInfo"):
+        return f"{k}={v['name']}"
+    return f"{k}={json.dumps(v)}"
 
 
 def brief(msg):
-    """The parts of a message this lab is about, on one line; _meta keys lose their io.modelcontextprotocol/ prefix."""
+    """The parts of a message this lab is about, on one row; _meta keys lose their io.modelcontextprotocol/ prefix."""
     body = msg.get("params") or msg.get("result") or {}
     out = [str(msg.get("id", "")), msg.get("method", ""), body.get("name", ""), body.get("resultType", "")]
     out += [json.dumps(body["arguments"])] if "arguments" in body else []
-    out += [f"{k}={json.dumps(body[k])}" for k in SHOW if k in body]
+    out += [show(k, body[k]) for k in SHOW if k in body]
     out += [f'{r["method"]} {json.dumps(r["params"]["message"])}' for r in body.get("inputRequests", {}).values()]
     out += [f'inputResponses={r["action"]} {json.dumps(r["content"])}' for r in body.get("inputResponses", {}).values()]
     out += [f'requestState=({len(body["requestState"])} chars)'] if "requestState" in body else []
+    line = " ".join(p for p in out if p)
     meta = {k.split("/")[-1]: v for k, v in body.get("_meta", {}).items()}
     keys = [f"{k}={json.dumps(v)}" if k == "protocolVersion" else k for k, v in meta.items()]
-    out += [f"_meta[{', '.join(keys)}]"] if keys else []
-    return " ".join(p for p in out if p)
+    full = f"_meta[{', '.join(keys)}]"
+    if keys:
+        line += " " + (full if len(line) + len(full) + 4 <= WIDTH else "_meta[…]")
+    return line
 
 
 def start():

@@ -38,16 +38,16 @@ Recorded run of `python wire.py` (1 Dec 2026):
 ```text
 2026-07-28: no initialize, no session; every request carries _meta
 -> 1 server/discover _meta[protocolVersion="2026-07-28", clientInfo, clientCapabilities]
-<- 1 complete supportedVersions=["2026-07-28"] ttlMs=0 cacheScope="private" capabilities={"prompts": {"listChanged": true}, "resources": {"listChanged": true, "subscribe": true}, "tools": {"listChanged": true}} _meta[serverInfo]
+<- 1 complete supportedVersions=["2026-07-28"] ttlMs=0 cacheScope="private" capabilities=prompts,resources,tools _meta[…]
 -> 2 tools/call delete_folder {"folder": "drafts"} _meta[protocolVersion="2026-07-28", clientInfo, clientCapabilities]
 <- 2 complete structuredContent={"result": "deleted drafts"} _meta[serverInfo]
 -> 3 tools/call delete_folder {"folder": "team"} _meta[protocolVersion="2026-07-28", clientInfo, clientCapabilities]
-<- 3 input_required elicitation/create "team has 2 notes. Delete anyway?" requestState=(358 chars) _meta[serverInfo]
--> 4 tools/call delete_folder {"folder": "team"} inputResponses=accept {"ok": true} requestState=(358 chars) _meta[protocolVersion="2026-07-28", clientInfo, clientCapabilities]
+<- 3 input_required elicitation/create "team has 2 notes. Delete anyway?" requestState=(361 chars) _meta[serverInfo]
+-> 4 tools/call delete_folder {"folder": "team"} inputResponses=accept {"ok": true} requestState=(361 chars) _meta[…]
 <- 4 complete structuredContent={"result": "deleted team"} _meta[serverInfo]
 2025-11-25: initialize first, then calls on that connection
--> 1 initialize protocolVersion="2025-11-25" capabilities={"elicitation": {}} clientInfo={"name": "wire", "version": "1.0"}
-<- 1 protocolVersion="2025-11-25" capabilities={"prompts": {"listChanged": false}, "resources": {"listChanged": false, "subscribe": false}, "tools": {"listChanged": false}} serverInfo={"name": "notes", "version": ""}
+-> 1 initialize protocolVersion="2025-11-25" capabilities=elicitation clientInfo=wire
+<- 1 protocolVersion="2025-11-25" capabilities=prompts,resources,tools serverInfo=notes
 -> notifications/initialized
 -> 2 tools/call delete_folder {"folder": "drafts"}
 <- 2 structuredContent={"result": "deleted drafts"}
