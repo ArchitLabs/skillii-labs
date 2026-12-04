@@ -6,7 +6,7 @@ Every Claude surface (the apps, Cowork, Claude Code, the API) runs on one model 
 Anthropic Python SDK to show that family from the API side, in two steps:
 
 1. **The family.** It asks the Models API for each current model (Claude Fable 5.2, Claude Opus 5.5, Claude Sonnet
-   5.5 and Claude Haiku 5.5) and prints its id and display name. Reading a model's details costs nothing.
+   5.5 and Claude Haiku 5.5) and prints its id and display name. These calls are not part of the cost the script adds up.
 2. **One request, four models.** It sends the same short question to each model with the same code; only the model id
    changes. For each reply it prints the model that answered, the output tokens it used and the start of its answer,
    then the total cost.
@@ -37,7 +37,7 @@ retire: if a model in `FAMILY` has retired by the time you run this, the
 ## Recorded run
 
 <!-- skillii-kit:run ecosystem -->
-Recorded run of `python ecosystem.py` (4 Dec 2026):
+Recorded run of `python ecosystem.py` (5 Dec 2026):
 
 ```text
 the family, from the Models API:
@@ -46,12 +46,12 @@ the family, from the Models API:
   claude-sonnet-5-5  Claude Sonnet 5.5
   claude-haiku-5-5   Claude Haiku 5.5
 ask: In eight words or fewer, what does MCP let Claude do?
-  claude-fable-5-2     44 tokens  Connect to external tools, data sources,
-  claude-opus-5-5      58 tokens  Connect to external tools, data sources,
+  claude-fable-5-2     58 tokens  Connect to external tools, data sources,
+  claude-opus-5-5      60 tokens  **Connect to external tools, data source
   claude-sonnet-5-5    62 tokens  Connect to external tools and data sourc
-  claude-haiku-5-5     87 tokens  Connect to external tools, data, and ser
-total cost: $0.003978
+  claude-haiku-5-5     86 tokens  Connect to external tools, data, and ser
+total cost: $0.004578
 ```
 
-One run cost $0.003978 at the prices in the code.
+One run cost $0.004578 at the prices in the code.
 <!-- /skillii-kit:run ecosystem -->
