@@ -1,0 +1,12 @@
+$ python -m pip install -r requirements.txt
+Collecting requests==2.32.3
+Collecting pytest==8.3.4
+Successfully installed pytest-8.3.4 requests-2.32.3
+$ python -m pytest -q
+ImportError while loading conftest '/app/tests/conftest.py'.
+tests/conftest.py:3: in <module>
+    from app.settings import load_settings
+app/settings.py:2: in <module>
+    import yaml
+E   ModuleNotFoundError: No module named 'yaml'
+1 error in 0.21s
